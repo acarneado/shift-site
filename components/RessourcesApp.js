@@ -12,8 +12,97 @@ const TAG_LABELS = [
   "Collaborer et créer des relations",
 ];
 
-const ARTICLE_TAG = "Manager-coach";
-const ARTICLE_TITLE = "le théâtre, déjà un outil de transformation professionnelle";
+// Ressources réelles (articles, documents...). Chacune a son propre tag et
+// titre pour la recherche/le filtrage ci-dessous.
+const RESOURCES = [
+  {
+    key: "we-act",
+    tag: "Manager-coach",
+    title: "le théâtre, déjà un outil de transformation professionnelle",
+    href: "https://www.wefiit.com/blog/we-act",
+    eyebrow: "Avant SHIFT",
+    heading: "Le théâtre, déjà un outil de transformation professionnelle",
+    description:
+      "Avant de devenir coach, j'ai lancé un atelier théâtre mensuel dans l'entreprise où j'étais Product Manager. Un premier terrain d'expérimentation de ce que SHIFT est devenu.",
+    cta: "Lire l'article →",
+    source: "Article publié sur le blog WeFiiT",
+    tile: (
+      <div
+        style={{
+          height: 170,
+          borderRadius: 16,
+          background: "linear-gradient(150deg, var(--accent), oklch(0.72 0.08 45))",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+          marginBottom: 16,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-lora), serif",
+            fontWeight: 500,
+            fontSize: "clamp(28px,4vw,40px)",
+            lineHeight: 1,
+            color: "oklch(0.99 0.005 60)",
+          }}
+        >
+          We.Act
+        </span>
+        <span style={{ fontSize: 12, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--primary)" }}>
+          Atelier théâtre
+        </span>
+      </div>
+    ),
+  },
+  {
+    key: "memoire",
+    tag: "Légitimité et confiance",
+    title: "l'intégration de techniques issues du théâtre dans le processus de coaching",
+    href: "/documents/memoire-alexandre-carneado.pdf",
+    eyebrow: "Mémoire de certification",
+    heading: "L'intégration de techniques issues du théâtre dans le processus de coaching",
+    description:
+      "Comment le théâtre peut renforcer la posture professionnelle des consultants confrontés au syndrome de l'imposteur. Mémoire pour la certification Coach Professionnel RNCP niveau 6, Linkup Coaching.",
+    cta: "Lire le mémoire (PDF) →",
+    source: "Mémoire de certification · Linkup Coaching",
+    tile: (
+      <div
+        style={{
+          height: 170,
+          borderRadius: 16,
+          background: "linear-gradient(150deg, var(--primary), var(--primary-dark))",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+          marginBottom: 16,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-lora), serif",
+            fontStyle: "italic",
+            fontWeight: 500,
+            fontSize: "clamp(22px,3vw,30px)",
+            lineHeight: 1.15,
+            color: "oklch(0.99 0.005 60)",
+            textAlign: "center",
+            padding: "0 20px",
+          }}
+        >
+          Mémoire
+        </span>
+        <span style={{ fontSize: 12, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--accent-soft)" }}>
+          RNCP niveau 6
+        </span>
+      </div>
+    ),
+  },
+];
 
 // Cartes "à venir" retirées tant qu'aucun autre article n'est prêt — tableau
 // gardé (plutôt que le JSX supprimé) pour pouvoir en ajouter dès que possible.
@@ -45,9 +134,11 @@ export default function RessourcesApp() {
   });
 
   const searchLower = search.trim().toLowerCase();
-  const matchesSearch = searchLower === "" || ARTICLE_TITLE.includes(searchLower);
-  const matchesTags = activeTags.length === 0 || activeTags.includes(ARTICLE_TAG);
-  const showArticle = matchesSearch && matchesTags;
+  const visibleResources = RESOURCES.filter((r) => {
+    const matchesSearch = searchLower === "" || r.title.includes(searchLower);
+    const matchesTags = activeTags.length === 0 || activeTags.includes(r.tag);
+    return matchesSearch && matchesTags;
+  });
 
   return (
     <>
@@ -106,61 +197,29 @@ export default function RessourcesApp() {
 
       <section style={{ padding: "8px clamp(20px,6vw,64px) 96px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,360px))", justifyContent: "start", gap: 24 }}>
-          {showArticle && (
+          {visibleResources.map((r) => (
             <a
-              href="https://www.wefiit.com/blog/we-act"
+              key={r.key}
+              href={r.href}
               target="_blank"
               rel="noopener noreferrer"
               className="link-fade-85"
               style={{ display: "block" }}
             >
-              <div
-                style={{
-                  height: 170,
-                  borderRadius: 16,
-                  background: "linear-gradient(150deg, var(--accent), oklch(0.72 0.08 45))",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 6,
-                  marginBottom: 16,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-lora), serif",
-                    fontWeight: 500,
-                    fontSize: "clamp(28px,4vw,40px)",
-                    lineHeight: 1,
-                    color: "oklch(0.99 0.005 60)",
-                  }}
-                >
-                  We.Act
-                </span>
-                <span style={{ fontSize: 12, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--primary)" }}>
-                  Atelier théâtre
-                </span>
-              </div>
+              {r.tile}
               <p style={{ fontSize: 12, letterSpacing: "1px", textTransform: "uppercase", color: "var(--accent-tag)", margin: "0 0 8px" }}>
-                Avant SHIFT
+                {r.eyebrow}
               </p>
               <h3 style={{ fontFamily: "var(--font-lora), serif", fontWeight: 500, fontSize: 19, margin: "0 0 8px", lineHeight: 1.35, color: "var(--text)" }}>
-                Le théâtre, déjà un outil de transformation professionnelle
+                {r.heading}
               </h3>
-              <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--muted)", margin: "0 0 10px" }}>
-                Avant de devenir coach, j&apos;ai lancé un atelier théâtre mensuel dans l&apos;entreprise où
-                j&apos;étais Product Manager. Un premier terrain d&apos;expérimentation de ce que SHIFT est
-                devenu.
-              </p>
+              <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--muted)", margin: "0 0 10px" }}>{r.description}</p>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, color: "var(--primary)" }}>
-                Lire l&apos;article →
+                {r.cta}
               </span>
-              <p style={{ fontSize: 12.5, lineHeight: 1.4, color: "var(--muted-2)", margin: "10px 0 0" }}>
-                Article publié sur le blog WeFiiT
-              </p>
+              <p style={{ fontSize: 12.5, lineHeight: 1.4, color: "var(--muted-2)", margin: "10px 0 0" }}>{r.source}</p>
             </a>
-          )}
+          ))}
 
           {PLACEHOLDERS.map((p) => (
             <div key={p} style={{ display: "block", opacity: 0.6 }}>
