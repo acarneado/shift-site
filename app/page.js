@@ -31,19 +31,22 @@ const OFFERINGS = [
 // Carrousel resserré : on privilégie shortText (extrait volontaire, une
 // phrase complète de `text`) quand il existe, pour limiter la place prise
 // à l'écran — voir lib/testimonials.js.
+// Ordre volontairement mélangé entre les 3 types d'accompagnement (plutôt
+// que groupés par type), pour éviter les longues séquences identiques et
+// montrer la variété dès le premier coup d'œil.
 const TESTIMONIALS = [
-  T.hugo,
   T.paulineP,
+  T.hugo,
   T.mathiasV,
+  T.victorG,
   T.tristan,
+  T.camilleP,
   T.pierreL,
+  T.sarahT,
   T.rayanR,
   T.atelierAnonyme,
-  T.christopherW,
-  T.camilleP,
-  T.victorG,
-  T.sarahT,
   T.anneClaireG,
+  T.christopherW,
 ].map((t) => ({ name: t.name, type: t.type, text: t.shortText || t.text }));
 const ARTICLES = [
   { title: "Changer de poste sans perdre pied", tag: "Transition", time: "6 min" },
