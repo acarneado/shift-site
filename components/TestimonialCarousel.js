@@ -6,6 +6,20 @@ const RESUME_DELAY = 3000;
 const SPEED = 0.55; // px per frame at 60fps
 const KEY_STEP = 320; // ~1 carte (300px) + gap (20px)
 
+// Élément visuel identique sur chaque témoignage (pas une moyenne calculée
+// à partir d'une note individuelle collectée, qu'on n'a pas).
+function Stars() {
+  return (
+    <div role="img" aria-label="Note : 5 sur 5" style={{ display: "flex", gap: 3, marginBottom: 10 }}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg key={i} width="13" height="13" viewBox="0 0 20 20" fill="var(--accent)" aria-hidden="true">
+          <path d="M10 1.2l2.69 5.45 6.02.87-4.36 4.25 1.03 6-5.38-2.83-5.38 2.83 1.03-6-4.36-4.25 6.02-.87z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function TestimonialCarousel({ testimonials }) {
   const trackRef = useRef(null);
   // La boucle infinie duplique la liste pour l'illusion de défilement continu.
@@ -191,6 +205,7 @@ export default function TestimonialCarousel({ testimonials }) {
               flexShrink: 0,
             }}
           >
+            <Stars />
             <span
               style={{
                 fontFamily: "var(--font-lora), serif",
@@ -216,6 +231,19 @@ export default function TestimonialCarousel({ testimonials }) {
               {t.text}
             </p>
             <p style={{ fontSize: 13, color: "var(--muted-2)", margin: 0 }}>{t.name}</p>
+            {t.type && (
+              <p
+                style={{
+                  fontSize: 11,
+                  letterSpacing: "1px",
+                  textTransform: "uppercase",
+                  color: "var(--accent-tag)",
+                  margin: "3px 0 0",
+                }}
+              >
+                {t.type}
+              </p>
+            )}
           </div>
         ))}
       </div>
