@@ -5,7 +5,9 @@ import Footer from "@/components/Footer";
 import ClusterGrid from "@/components/ClusterGrid";
 import SurMesureBlock from "@/components/SurMesureBlock";
 import ApproachSection from "@/components/ApproachSection";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
 import { pageOpenGraph, pageTwitter, pageCanonical, serviceJsonLd } from "@/lib/site";
+import { TESTIMONIALS as T } from "@/lib/testimonials";
 
 export const metadata = {
   title: "Formations | SHIFT",
@@ -152,6 +154,8 @@ const RYTHME = [
   },
 ];
 
+const TESTIMONIALS = [T.victorG, T.sarahT, T.anneClaireG];
+
 export default function Formations() {
   return (
     <div
@@ -270,6 +274,13 @@ export default function Formations() {
             Prendre rendez-vous
           </Link>
         </div>
+      </section>
+
+      <section style={{ padding: "0 clamp(20px,6vw,64px) 56px", overflow: "hidden" }}>
+        <p style={{ fontSize: 13, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--muted)", margin: "0 0 20px" }}>
+          Témoignages
+        </p>
+        <TestimonialCarousel testimonials={TESTIMONIALS} />
       </section>
 
       <Footer />

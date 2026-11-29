@@ -41,6 +41,9 @@ const TESTIMONIALS = [
   T.atelierAnonyme,
   T.christopherW,
   T.camilleP,
+  T.victorG,
+  T.sarahT,
+  T.anneClaireG,
 ].map((t) => ({ name: t.name, type: t.type, text: t.shortText || t.text }));
 const ARTICLES = [
   { title: "Changer de poste sans perdre pied", tag: "Transition", time: "6 min" },
