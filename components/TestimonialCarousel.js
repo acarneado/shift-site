@@ -230,6 +230,7 @@ export default function TestimonialCarousel({ testimonials }) {
                 }}
               >
                 {t.type}
+                {t.theme ? ` · ${t.theme}` : ""}
               </p>
             )}
           </div>
