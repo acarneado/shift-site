@@ -206,18 +206,6 @@ export default function TestimonialCarousel({ testimonials }) {
             }}
           >
             <Stars />
-            <span
-              style={{
-                fontFamily: "var(--font-lora), serif",
-                fontSize: 28,
-                lineHeight: 1,
-                color: "var(--accent)",
-                display: "block",
-                margin: "0 0 8px",
-              }}
-            >
-              &quot;
-            </span>
             <p
               style={{
                 fontFamily: "var(--font-lora), serif",
@@ -228,7 +216,7 @@ export default function TestimonialCarousel({ testimonials }) {
                 margin: "0 0 20px",
               }}
             >
-              {t.text}
+              &quot;{t.text}&quot;
             </p>
             <p style={{ fontSize: 13, color: "var(--muted-2)", margin: 0 }}>{t.name}</p>
             {t.type && (
